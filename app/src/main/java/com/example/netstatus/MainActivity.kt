@@ -49,6 +49,8 @@ class MainActivity : AppCompatActivity() {
         val stopButton = Button(this).apply {
             text = "표시 중지"
             setOnClickListener {
+                // 자동 실행 해제 저장 후 서비스 중지
+                BootReceiver.setEnabled(this@MainActivity, false)
                 stopService(Intent(this@MainActivity, NetworkMonitorService::class.java))
                 Toast.makeText(this@MainActivity, "표시를 중지했습니다.", Toast.LENGTH_SHORT).show()
             }
@@ -83,6 +85,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startMonitorService() {
+        // 재부팅 시 자동 실행 활성화 저장
+        BootReceiver.setEnabled(this, true)
         val intent = Intent(this, NetworkMonitorService::class.java)
         ContextCompat.startForegroundService(this, intent)
         Toast.makeText(this, "상단바에 네트워크 모드가 표시됩니다.", Toast.LENGTH_SHORT).show()
